@@ -274,18 +274,48 @@ html:not(.soft) .closing .download {
   aspect-ratio: 1.42;
   min-width: 0;
 }
-.sculpture img {
+.sculpture > img {
   position: absolute;
   width: 71%;
   height: auto;
 }
-.soft .sculpture img {
+.glass {
+  position: absolute;
   width: 91%;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.glass img {
+  display: block;
+  width: 100%;
+  height: auto;
   filter: drop-shadow(0 26px 18px #25324924);
+}
+.reflections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask: url('assets/glass-loop.webp') center / contain no-repeat;
+  mask: url('assets/glass-loop.webp') center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.42s ease-out;
+}
+.glass.lit .reflections {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+.reflections .bloom {
+  filter: blur(7px);
 }
 .soft .sculpture::before {
   content: '';
   position: absolute;
+  pointer-events: none;
   bottom: -1%;
   width: 65%;
   height: 5%;
@@ -503,29 +533,18 @@ html:not(.soft) .feature-list article:first-child {
   position: relative;
   filter: drop-shadow(0 17px 14px #0004);
 }
-.hardware {
+.devices svg {
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask: url('assets/device-mask.svg') center/contain no-repeat;
-  mask: url('assets/device-mask.svg') center/contain no-repeat;
 }
-.phone,
-.watch {
-  position: absolute;
-  height: auto;
-}
-.phone {
-  left: 13.55662%;
-  top: 7.17703%;
-  width: 38.27751%;
-  border-radius: 16.46% / 7.57%;
-}
-.watch {
-  left: 61.00478%;
-  top: 45.53429%;
-  width: 24.88038%;
-  border-radius: 25% / 20.525%;
+.watch-time {
+  font:
+    600 22px -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  text-anchor: end;
 }
 .origin .split {
   align-items: start;
@@ -773,10 +792,10 @@ footer {
     justify-self: center;
     aspect-ratio: 1.5;
   }
-  .sculpture img {
+  .sculpture > img {
     width: 63%;
   }
-  .soft .sculpture img {
+  .glass {
     width: 86%;
   }
   .timer-panel {

@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="/assets/intervall-icon.png" />
     <link rel="apple-touch-icon" href="/assets/intervall-icon.png" />
     <script src="/theme.js?v=3"></script>
-    <link rel="stylesheet" href="/style.css?v=10" />
+    <link rel="stylesheet" href="/style.css?v=11" />
     <link rel="canonical" href="https://intervall.clemfandangostudios.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Intervall" />
@@ -48,6 +48,7 @@
       content="https://intervall.clemfandangostudios.com/assets/intervall-share-v2.png"
     />
     <script src="/site.js?v=4" defer></script>
+    <script type="module" src="/glass.js?v=1"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -75,9 +76,60 @@
           <p>A focused interval timer for whatever moves you.</p>
           <a class="download" href="https://apps.apple.com/app/id6760841694">Download on the App Store</a>
         </div>
-        <div class="sculpture" aria-hidden="true">
+        <div class="sculpture">
           <img class="classic-only" src="/assets/undertow-display.svg" width="430" height="398" alt="" />
-          <img class="soft-only" src="/assets/glass-loop.webp" width="1448" height="1086" alt="" />
+          <button
+            class="glass soft-only"
+            type="button"
+            aria-label="Send a glint around the glass Intervall logo"
+          >
+            <img src="/assets/glass-loop.webp" width="1448" height="1086" draggable="false" alt="" />
+            <svg class="reflections" viewBox="0 0 720 540" aria-hidden="true">
+              <defs>
+                <radialGradient id="light" gradientUnits="userSpaceOnUse" r="180">
+                  <stop stop-color="white" />
+                  <stop offset=".17" stop-color="#fffdea" stop-opacity=".84" />
+                  <stop offset=".48" stop-color="#c0edff" stop-opacity=".43" />
+                  <stop offset="1" stop-color="#d7c0ff" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="spark">
+                  <stop stop-color="white" />
+                  <stop offset=".09" stop-color="white" stop-opacity=".98" />
+                  <stop offset=".28" stop-color="#fffae6" stop-opacity=".46" />
+                  <stop offset=".58" stop-color="#b2dfff" stop-opacity=".15" />
+                  <stop offset="1" stop-color="#d1beff" stop-opacity="0" />
+                </radialGradient>
+                <!-- Follow the polished edges of the original Undertow artwork. -->
+                <path
+                  id="rim"
+                  d="M 38 303 C 96 219 186 190 296 146 C 371 114 432 95 499 108 C 564 121 643 243 691 339 C 712 384 708 423 688 441 C 615 491 469 518 336 517 C 212 519 79 486 37 442 C 6 408 5 353 38 303 Z"
+                />
+                <path
+                  id="folds"
+                  d="M 105 410 C 108 342 222 324 289 259 C 365 185 420 63 490 28 Q 566 -10 635 162
+                  M 15 369 C 45 458 284 442 447 401 Q 554 379 606 350
+                  M 365 163 C 459 128 541 232 596 316 Q 688 458 558 487
+                  M 88 377 Q 100 299 204 194
+                  M 393 459 Q 463 445 519 425 M 217 354 Q 262 386 323 402
+                  M 235 268 Q 302 219 348 149 M 483 94 L 497 41 M 550 148 L 582 212"
+                />
+              </defs>
+              <rect width="720" height="540" fill="url(#light)" opacity=".32" />
+              <g fill="none" stroke="url(#light)" stroke-linecap="round">
+                <g class="bloom" stroke-width="15" opacity=".65">
+                  <use href="#rim" />
+                  <use href="#folds" />
+                </g>
+                <use href="#rim" stroke-width="3" />
+                <use href="#folds" stroke-width="2.5" />
+              </g>
+              <g class="spark" fill="url(#spark)">
+                <circle r="43" />
+                <ellipse rx="52" ry="3" transform="rotate(-22)" />
+                <ellipse rx="3" ry="24" transform="rotate(-22)" />
+              </g>
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -143,38 +195,89 @@
             </div>
           </div>
           <figure class="devices">
-            <img
-              class="hardware"
-              src="/assets/devices-front.jpg"
-              width="1254"
-              height="1254"
-              loading="lazy"
-              alt=""
-            />
-            <img
-              class="phone classic-only"
-              src="/assets/classic-phone.webp"
-              loading="lazy"
-              alt="Intervall’s light Classic home screen on iPhone, with New workout and Your workouts."
-            />
-            <img
-              class="watch classic-only"
-              src="/assets/classic-watch.webp"
-              loading="lazy"
-              alt="Classic work timer on Apple Watch Ultra."
-            />
-            <img
-              class="phone soft-only"
-              src="/assets/soft-phone.webp"
-              loading="lazy"
-              alt="Saved workouts with colour-coded intervals on iPhone in Gen X Soft Club."
-            />
-            <img
-              class="watch soft-only"
-              src="/assets/soft-watch.webp"
-              loading="lazy"
-              alt="Pink Gen X Soft Club work timer on Apple Watch Ultra."
-            />
+            <!-- One coordinate system keeps the hardware, bezels and captures aligned at every size. -->
+            <svg viewBox="75 32 1098 1158" role="img" aria-label="Intervall on iPhone alongside an Apple Watch Ultra showing a 45-second work interval.">
+              <defs>
+                <image id="hardware" href="/assets/devices-front.jpg" width="1254" height="1254" />
+                <clipPath id="phone-case">
+                  <path
+                    d="M252 73 H570 Q670 73 670 173 V1046 Q670 1146 570 1146 H252 Q151 1146 151 1046 V173 Q151 73 252 73Z"
+                  />
+                  <rect x="146" y="267" width="9" height="43" rx="3" />
+                  <rect x="146" y="345" width="9" height="77" rx="3" />
+                  <rect x="146" y="442" width="9" height="78" rx="3" />
+                  <rect x="666" y="374" width="9" height="126" rx="3" />
+                </clipPath>
+                <clipPath id="watch-case">
+                  <path
+                    d="M824 415H1021Q1031 415 1031 426L1035 520Q1051 520 1055 544Q1056 559 1068 571Q1095 592 1107 632L1124 636V659Q1131 659 1131 670V736Q1131 744 1124 744V781Q1129 781 1129 786V861Q1129 866 1124 866V884L1107 887Q1096 928 1067 951Q1056 963 1055 977Q1052 998 1035 998L1032 1138Q1032 1147 1022 1147H822Q812 1147 812 1138L810 998Q790 998 789 976Q787 963 778 954Q732 920 732 856L729 852V735L732 731V667Q732 609 777 567Q787 559 789 544Q792 520 810 520L815 426Q815 415 824 415Z"
+                  />
+                </clipPath>
+                <clipPath id="phone-screen">
+                  <path
+                    d="M99 0 H367 C401 0 415 2 431 11 C441 17 449 25 455 35 C464 51 466 65 466 99 V914 C466 948 464 962 455 978 C449 988 441 996 431 1002 C415 1011 401 1013 367 1013 H99 C65 1013 51 1011 35 1002 C25 996 17 988 11 978 C2 962 0 948 0 914 V99 C0 65 2 51 11 35 C17 25 25 17 35 11 C51 2 65 0 99 0Z"
+                  />
+                </clipPath>
+                <clipPath id="watch-screen">
+                  <path
+                    d="M96 0 H198 C260 0 294 34 294 96 V262 C294 324 260 358 198 358 H96 C34 358 0 324 0 262 V96 C0 34 34 0 96 0Z"
+                  />
+                </clipPath>
+              </defs>
+              <!-- Fit each case around the native screen ratio. Only the metal frame is scaled. -->
+              <g transform="translate(0 6.1) scale(1 .99)">
+                <use href="#hardware" clip-path="url(#phone-case)" />
+              </g>
+              <g transform="translate(177.5 103.5)" clip-path="url(#phone-screen)">
+                <image
+                  class="classic-only"
+                  href="/assets/classic-phone.webp"
+                  width="466"
+                  height="1013"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+                <image
+                  class="soft-only"
+                  href="/assets/soft-phone.webp"
+                  width="466"
+                  height="1013"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+                <rect x="164" y="13" width="138" height="40" rx="20" fill="#060607" />
+              </g>
+              <g transform="translate(925 1141) scale(.87) translate(-921 -1147)">
+                <g transform="translate(30.4 0) scale(.967 1)">
+                  <use href="#hardware" clip-path="url(#watch-case)" />
+                </g>
+                <g transform="translate(774 580)" clip-path="url(#watch-screen)">
+                  <image
+                    class="classic-only"
+                    href="/assets/classic-watch.webp"
+                    width="294"
+                    height="358"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                  <image
+                    class="soft-only"
+                    href="/assets/soft-watch.webp"
+                    width="294"
+                    height="358"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                  <!-- Match the system clock to the paired phone capture in each appearance. -->
+                  <g class="watch-time">
+                    <g class="soft-only">
+                      <rect x="216" y="25" width="60" height="29" fill="#edb2bd" />
+                      <text x="270" y="47.5">9:41</text>
+                    </g>
+                    <g class="classic-only">
+                      <rect x="216" y="25" width="60" height="29" fill="#741511" />
+                      <text x="270" y="47.5" fill="white">10:25</text>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
           </figure>
         </div>
       </section>
