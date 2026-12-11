@@ -12,7 +12,7 @@
 
   function restore() {
     try {
-      apply(localStorage.getItem(key) === 'true');
+      apply(localStorage.getItem(key) !== 'false');
     } catch {
       // Visitors who block storage can still switch the current page.
     }
