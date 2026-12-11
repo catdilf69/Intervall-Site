@@ -1,8 +1,8 @@
 # Intervall website
 
-Live: https://intervall-studio.onrender.com
+Live: https://intervall.clemfandangostudios.com/
 
-Standalone static website using Intervall's original brand artwork and Right Grotesk fonts. The iOS app remains in its private repository.
+Standalone static website using Intervall’s Undertow artwork in light Classic and Gen X Soft Club. The iOS app remains in its private repository.
 
 ## Preview
 

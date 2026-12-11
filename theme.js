@@ -2,13 +2,11 @@
 (() => {
   const key = 'intervall.softClub';
   const root = document.documentElement;
-  const icon = document.querySelector('link[rel="icon"]');
   const chrome = document.querySelector('meta[name="theme-color"]');
 
   function apply(enabled) {
     root.classList.toggle('soft', enabled);
-    icon.href = enabled ? '/assets/undertow.svg' : '/assets/mark.png';
-    chrome.content = enabled ? '#eef0f2' : '#0d0d0d';
+    chrome.content = enabled ? '#eef0f2' : '#f0f3ec';
     document.querySelector('.theme-switch')?.setAttribute('aria-checked', String(enabled));
   }
 
